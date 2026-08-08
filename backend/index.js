@@ -4,6 +4,7 @@ require('dotenv').config();
 
 const { sequelize } = require('./models');
 const shipmentRoutes = require('./routes/shipmentRoutes');
+const authRoutes = require('./routes/authRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -25,6 +26,7 @@ app.get('/health', (req, res) => {
 
 // Routes
 app.use('/api/shipments', shipmentRoutes);
+app.use('/api/auth', authRoutes);
 
 // Global Error Handler
 app.use(errorHandler);

@@ -1,5 +1,6 @@
-const { Shipment } = require('./models');
+const { Shipment, User } = require('./models');
 const sequelize = require('./config/database');
+const bcrypt = require('bcryptjs');
 
 const shipmentsData = [
   {
@@ -155,6 +156,15 @@ const seedDatabase = async () => {
     // Bulk create
     await Shipment.bulkCreate(shipmentsData);
     console.log('✔ Successfully seeded database with 15 shipments.');
+
+    // Seed default admin account
+    const hashedPassword = await bcrypt.hash('Admin@123', 10);
+    await User.create({
+      username: 'admin',
+      password: hashedPassword,
+      role: 'admin',
+    });
+    console.log('✔ Successfully seeded default admin account.');
     process.exit(0);
   } catch (error) {
     console.error('❌ Failed to seed database:', error);

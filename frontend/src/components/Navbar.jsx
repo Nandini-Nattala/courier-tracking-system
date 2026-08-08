@@ -10,6 +10,7 @@ import {
   Avatar,
   Tooltip,
   Typography,
+  Button,
   useTheme,
 } from '@mui/material';
 import {
@@ -18,9 +19,20 @@ import {
   MdNotifications,
   MdWbSunny,
   MdNightsStay,
+  MdExitToApp,
+  MdLockOpen,
 } from 'react-icons/md';
 
-const Navbar = ({ handleDrawerToggle, isMobile, mode, toggleColorMode }) => {
+const Navbar = ({
+  handleDrawerToggle,
+  isMobile,
+  mode,
+  toggleColorMode,
+  isAuthenticated,
+  requestAuth,
+  logout,
+  adminUser,
+}) => {
   const theme = useTheme();
   const navigate = useNavigate();
   const [searchVal, setSearchVal] = useState('');
@@ -116,31 +128,58 @@ const Navbar = ({ handleDrawerToggle, isMobile, mode, toggleColorMode }) => {
             </IconButton>
           </Tooltip>
 
-          {/* Recruiter profile information */}
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, ml: 1 }}>
-            <Avatar
+          {/* Admin Login / Profile Info */}
+          {isAuthenticated ? (
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, ml: 1 }}>
+              <Avatar
+                sx={{
+                  width: 36,
+                  height: 36,
+                  bgcolor: '#2563EB',
+                  fontSize: '0.9rem',
+                  fontWeight: 700,
+                  border: '2px solid rgba(37, 99, 235, 0.2)',
+                }}
+              >
+                {adminUser?.username?.slice(0, 2).toUpperCase() || 'AD'}
+              </Avatar>
+              {!isMobile && (
+                <Box sx={{ textAlign: 'left', lineHeight: 1 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 650 }}>
+                    {adminUser?.username || 'Admin'}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.65rem' }}>
+                    Administrator
+                  </Typography>
+                </Box>
+              )}
+              <Tooltip title="Log Out">
+                <IconButton onClick={logout} color="inherit" sx={{ ml: 0.5 }}>
+                  <MdExitToApp size={22} style={{ color: theme.palette.error.main }} />
+                </IconButton>
+              </Tooltip>
+            </Box>
+          ) : (
+            <Button
+              variant="outlined"
+              size="small"
+              onClick={() => requestAuth()}
+              startIcon={<MdLockOpen />}
               sx={{
-                width: 36,
-                height: 36,
-                bgcolor: '#2563EB',
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                border: '2px solid rgba(37, 99, 235, 0.2)',
+                borderRadius: 2,
+                fontSize: '0.8rem',
+                fontWeight: 600,
+                borderColor: '#2563EB',
+                color: '#2563EB',
+                '&:hover': {
+                  borderColor: '#1D4ED8',
+                  bgcolor: 'rgba(37, 99, 235, 0.04)',
+                },
               }}
             >
-              RA
-            </Avatar>
-            {!isMobile && (
-              <Box sx={{ textAlign: 'left', lineHeight: 1 }}>
-                <Typography variant="body2" sx={{ fontWeight: 650 }}>
-                  Recruiter Admin
-                </Typography>
-                <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.65rem' }}>
-                  Enterprise User
-                </Typography>
-              </Box>
-            )}
-          </Box>
+              Admin Login
+            </Button>
+          )}
         </Box>
       </Toolbar>
     </AppBar>

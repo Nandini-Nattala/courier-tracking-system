@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useOutletContext } from 'react-router-dom';
 import {
   Box,
   Typography,
@@ -46,6 +46,7 @@ import { TableSkeleton } from '../components/SkeletonLoader';
 const Shipments = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const { requestAuth } = useOutletContext();
 
   // State Management
   const [shipments, setShipments] = useState([]);
@@ -200,7 +201,11 @@ const Shipments = () => {
         </Box>
         <Button
           variant="contained"
-          onClick={() => navigate('/add-shipment')}
+          onClick={() => {
+            requestAuth(() => {
+              navigate('/add-shipment');
+            });
+          }}
           sx={{
             bgcolor: '#2563EB',
             '&:hover': { bgcolor: '#1D4ED8' },
@@ -402,7 +407,11 @@ const Shipments = () => {
                           <Tooltip title="Edit Delivery Status">
                             <IconButton
                               size="small"
-                              onClick={() => handleOpenStatusEdit(row)}
+                              onClick={() => {
+                                requestAuth(() => {
+                                  handleOpenStatusEdit(row);
+                                });
+                              }}
                               sx={{ color: 'warning.main' }}
                             >
                               <MdEdit size={18} />
@@ -411,7 +420,11 @@ const Shipments = () => {
                           <Tooltip title="Delete Shipment">
                             <IconButton
                               size="small"
-                              onClick={() => handleOpenDeleteConfirm(row)}
+                              onClick={() => {
+                                requestAuth(() => {
+                                  handleOpenDeleteConfirm(row);
+                                });
+                              }}
                               sx={{ color: 'error.main' }}
                             >
                               <MdDelete size={18} />

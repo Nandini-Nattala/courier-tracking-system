@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, useOutletContext } from 'react-router-dom';
 import {
   Box,
   Typography,
@@ -31,6 +31,15 @@ import { shipmentService } from '../services/api';
 const AddShipment = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const { isAuthenticated, requestAuth } = useOutletContext();
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      requestAuth(() => {
+        // Logged in successfully
+      });
+    }
+  }, [isAuthenticated]);
 
   const [formData, setFormData] = useState({
     tracking_id: '',

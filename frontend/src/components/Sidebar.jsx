@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Box,
   Drawer,
@@ -25,9 +25,12 @@ const Sidebar = ({
   handleDrawerToggle,
   isMobile,
   mode,
+  isAuthenticated,
+  requestAuth,
 }) => {
   const theme = useTheme();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const menuItems = [
     { text: 'Dashboard', path: '/', icon: <MdDashboard size={22} /> },
@@ -88,16 +91,30 @@ const Sidebar = ({
         {menuItems.map((item) => {
           const isActive = location.pathname === item.path;
 
+          const handleItemClick = (e) => {
+            if (isMobile) {
+              handleDrawerToggle();
+            }
+
+            if (item.path === '/add-shipment') {
+              e.preventDefault();
+              requestAuth(() => {
+                navigate('/add-shipment');
+              });
+            }
+          };
+
           return (
             <ListItem key={item.text} disablePadding sx={{ mb: 1.5 }}>
               <ListItemButton
-                component={NavLink}
-                to={item.path}
-                onClick={isMobile ? handleDrawerToggle : undefined}
+                component={item.path === '/add-shipment' ? 'div' : NavLink}
+                to={item.path === '/add-shipment' ? undefined : item.path}
+                onClick={handleItemClick}
                 sx={{
                   borderRadius: 2,
                   px: 2,
                   py: 1.2,
+                  cursor: 'pointer',
                   transition: 'all 0.2s ease',
                   backgroundColor: isActive
                     ? theme.palette.mode === 'light'
@@ -148,10 +165,10 @@ const Sidebar = ({
       {/* Sidebar Footer info */}
       <Box sx={{ p: 3, textAlign: 'center' }}>
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontSize: '0.725rem' }}>
-          v1.0.0 Stable
+         
         </Typography>
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontSize: '0.65rem', mt: 0.5 }}>
-          © 2026 LogiSaaS Inc.
+          
         </Typography>
       </Box>
     </Box>

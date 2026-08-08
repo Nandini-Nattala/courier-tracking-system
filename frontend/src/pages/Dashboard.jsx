@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useOutletContext } from 'react-router-dom';
 import {
   Grid,
   Box,
@@ -49,6 +49,7 @@ import { CardSkeleton } from '../components/SkeletonLoader';
 const Dashboard = () => {
   const theme = useTheme();
   const navigate = useNavigate();
+  const { requestAuth } = useOutletContext();
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
     summary: { Total: 0, Pending: 0, 'Picked Up': 0, 'In Transit': 0, 'Out For Delivery': 0, Delivered: 0 },
@@ -167,9 +168,12 @@ const Dashboard = () => {
         </Box>
         <Button
           variant="contained"
-          component={Link}
-          to="/add-shipment"
           startIcon={<MdLocalShipping />}
+          onClick={() => {
+            requestAuth(() => {
+              navigate('/add-shipment');
+            });
+          }}
           sx={{
             bgcolor: '#2563EB',
             '&:hover': { bgcolor: '#1D4ED8' },
